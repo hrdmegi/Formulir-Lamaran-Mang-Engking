@@ -544,25 +544,6 @@
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwABzUcZdBS5wXZgcTOsTLztJHblqczzMkuwM-q4QgDqud3glTIne_yIxDXflBPCBu_1g/exec";
 
-    // Kunci pemetaan tersamar (diacak per nomor soal)
-    const QUIZ_KEY = {
-      q1:  { A: "Admin",   B: "Service", C: "Kitchen" },
-      q2:  { A: "Kitchen", B: "Admin",   C: "Service" },
-      q3:  { A: "Service", B: "Admin",   C: "Kitchen" },
-      q4:  { A: "Admin",   B: "Kitchen", C: "Service" },
-      q5:  { A: "Kitchen", B: "Service", C: "Admin" },
-      q6:  { A: "Admin",   B: "Kitchen", C: "Service" },
-      q7:  { A: "Service", B: "Kitchen", C: "Admin" },
-      q8:  { A: "Admin",   B: "Kitchen", C: "Service" },
-      q9:  { A: "Service", B: "Admin",   C: "Kitchen" },
-      q10: { A: "Kitchen", B: "Admin",   C: "Service" },
-      q11: { A: "Service", B: "Admin",   C: "Kitchen" },
-      q12: { A: "Kitchen", B: "Admin",   C: "Service" },
-      q13: { A: "Service", B: "Kitchen", C: "Admin" },
-      q14: { A: "Admin",   B: "Service", C: "Kitchen" },
-      q15: { A: "Service", B: "Admin",   C: "Kitchen" }
-    };
-
     const totalSteps = 5;
     let currentStep = 1;
     let fotoBase64 = "";
@@ -704,27 +685,14 @@
       const totalMinat = m1 + m2 + m3;
       const minatStatus = totalMinat >= 12 ? "TINGGI" : (totalMinat >= 8 ? "MENENGAH" : "RENDAH");
 
-      const scores = { Service: 0, Kitchen: 0, Admin: 0 };
       const rawAnswers = {};
       for (let i = 1; i <= 15; i++) {
         const key = "q" + i;
-        const code = document.querySelector(`input[name="${key}"]:checked`).value;
-        rawAnswers[key] = code;
-        const mappedPos = QUIZ_KEY[key][code];
-        scores[mappedPos]++;
+        rawAnswers[key] = document.querySelector(`input[name="${key}"]:checked`).value;
       }
 
       const checkedSkills = Array.from(document.querySelectorAll('input[name="skill"]:checked'));
       const skillText = checkedSkills.map(s => s.value).join(", ") || "-";
-
-      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      const topPos = sorted[0][0];
-      const gap = sorted[0][1] - sorted[1][1];
-      const matchNote = gap <= 1
-        ? `IMBANG (${sorted[0][0]} ${sorted[0][1]} vs ${sorted[1][0]} ${sorted[1][1]}) — perlu uji praktik 2 posisi`
-        : (topPos === pos1
-            ? `SELARAS dengan pilihan 1 (${pos1})`
-            : `BERBEDA dengan pilihan 1 (${pos1}) — pertimbangkan ${topPos}`);
 
       const flags = [];
       if (shift === "Tidak") flags.push("Tidak siap longshift");
@@ -743,11 +711,6 @@
         pos1, pos2, expLast, expReason, gaji, skillText, sumber, tahuGmme,
         m1, m2, m3, totalMinat, minatStatus,
         rawAnswers,
-        scoreService: scores.Service,
-        scoreKitchen: scores.Kitchen,
-        scoreAdmin: scores.Admin,
-        rekomendasiPosisi: topPos,
-        kesesuaianPilihan: matchNote,
         flagStatus, flagText,
         shift, weekend, checkLembur, probation, kesehatan, darurat
       };
