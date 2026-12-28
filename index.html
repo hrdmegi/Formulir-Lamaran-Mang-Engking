@@ -15,9 +15,6 @@
       --muted: #5a5a5a;
       --border: #dcd7cc;
       --danger: #a93226;
-      --service-bg: #eef6ff;
-      --kitchen-bg: #fff4e6;
-      --admin-bg: #f0f9f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -107,16 +104,6 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: #e7e3da; color: var(--text); }
     .btn-accent { background: var(--accent); color: #fff; }
-    .hr-box { border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
-    .score-pill { padding: 10px 8px; border-radius: 10px; text-align: center; font-size: 0.82rem; }
-    .score-pill strong { display: block; font-size: 1.25rem; margin-top: 2px; }
-    .service { background: var(--service-bg); border: 1px solid #b6d4fe; }
-    .kitchen { background: var(--kitchen-bg); border: 1px solid #ffd8a8; }
-    .admin { background: var(--admin-bg); border: 1px solid #b7e4c7; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--primary); color: #fff; }
-    .badge.warn { background: #b45309; }
-    .badge.danger { background: var(--danger); }
     .status-banner {
       padding: 12px;
       border-radius: 10px;
@@ -127,16 +114,15 @@
     .status-ok { background: #eafaf1; color: #1e8449; border: 1px solid #abebc6; }
     .status-warn { background: #fef9e7; color: #9a7d0a; border: 1px solid #f9e79f; }
     .status-err { background: #fdedec; color: #a93226; border: 1px solid #f5b7b1; }
-    pre.wa-preview {
-      white-space: pre-wrap;
-      background: #f3f2ee;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+    .summary-box {
+      background: #faf9f6;
       border: 1px solid var(--border);
-      font-family: inherit;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
     }
-    #previewFoto, #hrPreviewFoto {
+    #previewFoto {
       width: 100%;
       max-height: 280px;
       object-fit: contain;
@@ -164,7 +150,7 @@
       <!-- LANGKAH 1 -->
       <section class="step-section active" data-step="1">
         <div class="card">
-          <h2>1. Identitas, Fisik &amp; Posisi Lamaran</h2>
+          <h2>1. Biodata, Fisik &amp; Posisi Lamaran</h2>
           <p class="subtitle">Isi dengan data KTP yang benar, nomor WhatsApp aktif, serta foto full badan.</p>
           <div class="field">
             <label>Nama Lengkap (sesuai KTP) *</label>
@@ -281,12 +267,12 @@
           <div class="field">
             <label>Keterampilan yang Dikuasai (Boleh pilih lebih dari satu)</label>
             <div class="option-group">
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="Hospitality / Melayani tamu"> <span>Melayani tamu / <em>hospitality</em> &amp; komunikasi sopan</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="Runner / Cleaning Service"> <span>Pengantaran pesanan (<em>runner</em>) &amp; kebersihan area (<em>cleaning service</em>)</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Olah makanan / Knife skill"> <span>Memasak / memotong &amp; menyiapkan bahan (<em>food prep</em>)</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Butcher / Hygiene & Sanitasi"> <span><em>Butcher</em> / kebersihan dapur &amp; sanitasi peralatan</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Excel / Laporan"> <span>Microsoft Excel (rumus dasar / rekap laporan)</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Pembukuan / Stok"> <span>Pembukuan / pengarsipan / pencatatan stok</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Hospitality / Melayani tamu"> <span>Melayani tamu / <em>hospitality</em> &amp; komunikasi sopan</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Runner / Cleaning Service"> <span>Pengantaran pesanan (<em>runner</em>) &amp; kebersihan area (<em>cleaning service</em>)</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Olah makanan / Knife skill"> <span>Memasak / memotong &amp; menyiapkan bahan (<em>food prep</em>)</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Butcher / Hygiene & Sanitasi"> <span><em>Butcher</em> / kebersihan dapur &amp; sanitasi peralatan</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Excel / Laporan"> <span>Microsoft Excel (rumus dasar / rekap laporan)</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" value="Pembukuan / Stok"> <span>Pembukuan / pengarsipan / pencatatan stok</span></label>
             </div>
           </div>
         </div>
@@ -296,7 +282,7 @@
       <section class="step-section" data-step="3">
         <div class="card">
           <h2>3. Minat &amp; Motivasi di Mang Engking</h2>
-          <p class="subtitle">Digunakan HRD untuk mengukur kesungguhan dan kesesuaian visi kerja.</p>
+          <p class="subtitle">Pertanyaan umum untuk memahami latar belakang dan harapan Anda.</p>
           <div class="field">
             <label>1. Dari mana Anda tahu lowongan ini?</label>
             <select id="sumber">
@@ -330,7 +316,7 @@
             </div>
           </div>
           <div class="field">
-            <label>5. Jika dalam 1 bulan pertama Anda harus menghafal banyak SOP &amp; menu khas, sikap Anda adalah:</label>
+            <label>5. Jika dalam 1 bulan pertama Anda harus menghafal banyak aturan &amp; menu khas, sikap Anda adalah:</label>
             <div class="option-group">
               <label class="option-card"><input type="radio" name="sop_sikap" value="1" required /> <span>Merasa berat jika harus menghafal cepat</span></label>
               <label class="option-card"><input type="radio" name="sop_sikap" value="3" /> <span>Belajar seperlunya saat jam kerja saja</span></label>
@@ -340,90 +326,144 @@
         </div>
       </section>
 
-      <!-- LANGKAH 4 -->
+      <!-- LANGKAH 4: KUESIONER TERSAMAR (15 SOAL, KODE NETRAL A/B/C) -->
       <section class="step-section" data-step="4">
         <div class="card">
-          <h2>4. Tes Gaya Kerja &amp; Kecocokan Posisi (9 Soal)</h2>
-          <p class="subtitle">Tidak ada jawaban benar/salah. Pilih 1 yang paling menggambarkan diri Anda.</p>
+          <h2>4. Kuesioner Kebiasaan &amp; Situasi Kerja</h2>
+          <p class="subtitle">Pilih satu pernyataan yang paling mendekati kebiasaan Anda sehari-hari.</p>
 
           <div class="quiz-block">
-            <label>Q1. Saat restoran sangat ramai di akhir pekan, Anda otomatis fokus pada:</label>
+            <label>1. Saat antrean tamu menumpuk mendadak, hal pertama yang biasanya Anda lakukan:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q1" value="Kitchen" required /> <span>Kecepatan &amp; kerapian pengerjaan pesanan di balik layar</span></label>
-              <label class="option-card"><input type="radio" name="q1" value="Admin" /> <span>Ketepatan catatan pesanan, nota, dan tidak ada selisih</span></label>
-              <label class="option-card"><input type="radio" name="q1" value="Service" /> <span>Menyapa tamu ramah &amp; menenangkan tamu yang menunggu</span></label>
+              <label class="option-card"><input type="radio" name="q1" value="A" required /> <span>Mencocokkan ulang daftar antrean &amp; nota agar tidak ada yang terlewat</span></label>
+              <label class="option-card"><input type="radio" name="q1" value="B" /> <span>Menyapa tamu yang menunggu agar mereka merasa diperhatikan</span></label>
+              <label class="option-card"><input type="radio" name="q1" value="C" /> <span>Mempercepat alur kerja di bagian persiapan agar pesanan keluar tepat waktu</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q2. Aktivitas kerja yang paling membuat Anda berenergi adalah:</label>
+            <label>2. Jenis tugas yang paling jarang membuat Anda cepat lelah secara mental:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q2" value="Service" required /> <span>Bertemu banyak orang, mengobrol, dan melayani langsung</span></label>
-              <label class="option-card"><input type="radio" name="q2" value="Kitchen" /> <span>Bekerja dengan tangan/fisik dan melihat hasil olahan nyata</span></label>
-              <label class="option-card"><input type="radio" name="q2" value="Admin" /> <span>Menghitung, memeriksa data, dan merapikan laporan</span></label>
+              <label class="option-card"><input type="radio" name="q2" value="A" required /> <span>Mengolah bahan, merapikan peralatan, dan bergerak aktif di area kerja</span></label>
+              <label class="option-card"><input type="radio" name="q2" value="B" /> <span>Menyusun rekap angka, mengecek stok, dan menata arsip</span></label>
+              <label class="option-card"><input type="radio" name="q2" value="C" /> <span>Berbicara dengan banyak orang dan mengatur alur tamu</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q3. Jika ada kesalahan dalam pekerjaan, reaksi pertama Anda:</label>
+            <label>3. Ketika menemukan selisih kecil pada akhir hari, respons alami Anda:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q3" value="Admin" required /> <span>Cek ulang data/SOP untuk mencari sumber selisih</span></label>
-              <label class="option-card"><input type="radio" name="q3" value="Service" /> <span>Meminta maaf langsung &amp; menawarkan solusi yang menenangkan</span></label>
-              <label class="option-card"><input type="radio" name="q3" value="Kitchen" /> <span>Langsung memperbaiki produk/proses agar alur tidak macet</span></label>
+              <label class="option-card"><input type="radio" name="q3" value="A" required /> <span>Menenangkan pihak terkait dan menjelaskan langkah perbaikannya</span></label>
+              <label class="option-card"><input type="radio" name="q3" value="B" /> <span>Menelusuri ulang catatan transaksi satu per satu sampai ketemu sumbernya</span></label>
+              <label class="option-card"><input type="radio" name="q3" value="C" /> <span>Memperbaiki bagian teknis/porsi yang bermasalah agar tidak berulang</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q4. Saat rekan kerja kewalahan, Anda paling nyaman membantu dengan:</label>
+            <label>4. Bila satu bagian sedang kewalahan, cara bantuan Anda yang paling efektif:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q4" value="Kitchen" required /> <span>Ikut turun tangan membantu pekerjaan fisik/persiapan</span></label>
-              <label class="option-card"><input type="radio" name="q4" value="Service" /> <span>Mengambil alih komunikasi dengan tamu agar tidak komplain</span></label>
-              <label class="option-card"><input type="radio" name="q4" value="Admin" /> <span>Merapikan antrean data/catatan agar urutan lebih jelas</span></label>
+              <label class="option-card"><input type="radio" name="q4" value="A" required /> <span>Menertibkan urutan data/dokumen agar tim lain tidak bingung</span></label>
+              <label class="option-card"><input type="radio" name="q4" value="B" /> <span>Langsung ikut membantu pekerjaan fisik dan pembersihan</span></label>
+              <label class="option-card"><input type="radio" name="q4" value="C" /> <span>Mengambil alih komunikasi &amp; pengantaran ke meja</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q5. Pujian yang paling membuat Anda bangga di tempat kerja:</label>
+            <label>5. Umpan balik yang paling terasa masuk akal bagi Anda:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q5" value="Admin" required /> <span>"Laporan kamu rapi sekali dan nol kesalahan hitung"</span></label>
-              <label class="option-card"><input type="radio" name="q5" value="Kitchen" /> <span>"Kerjamu cepat, bersih, dan hasil masakanmu konsisten"</span></label>
-              <label class="option-card"><input type="radio" name="q5" value="Service" /> <span>"Tamu tadi senang sekali dilayani oleh kamu"</span></label>
+              <label class="option-card"><input type="radio" name="q5" value="A" required /> <span>"Hasil kerjamu konsisten, bersih, dan tepat waktu"</span></label>
+              <label class="option-card"><input type="radio" name="q5" value="B" /> <span>"Cara bicaramu menenangkan orang lain saat situasi tegang"</span></label>
+              <label class="option-card"><input type="radio" name="q5" value="C" /> <span>"Catatan dan perhitungannya rapi, jarang ada koreksi"</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q6. Lingkungan kerja yang paling cocok untuk Anda:</label>
+            <label>6. Suasana ruang kerja yang paling mendukung fokus Anda:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q6" value="Service" required /> <span>Area depan yang dinamis &amp; sering berinteraksi</span></label>
-              <label class="option-card"><input type="radio" name="q6" value="Admin" /> <span>Area tenang/meja kerja dengan komputer &amp; dokumen</span></label>
-              <label class="option-card"><input type="radio" name="q6" value="Kitchen" /> <span>Area produksi yang sibuk, aktif bergerak, dan kompak</span></label>
+              <label class="option-card"><input type="radio" name="q6" value="A" required /> <span>Ruang yang terstruktur untuk memeriksa berkas dan angka</span></label>
+              <label class="option-card"><input type="radio" name="q6" value="B" /> <span>Area produksi yang sibuk dengan ritme gerak cepat</span></label>
+              <label class="option-card"><input type="radio" name="q6" value="C" /> <span>Area terbuka dengan interaksi tamu yang terus berganti</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q7. Menurut Anda, mana yang paling penting saat jam sibuk?</label>
+            <label>7. Di tengah jam puncak, hal yang paling mudah membuat Anda cemas:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q7" value="Kitchen" required /> <span>Stamina fisik, kecepatan tangan, dan kebersihan</span></label>
-              <label class="option-card"><input type="radio" name="q7" value="Admin" /> <span>Ketelitian angka dan pencatatan tanpa terlewat</span></label>
-              <label class="option-card"><input type="radio" name="q7" value="Service" /> <span>Senyum, kesabaran, dan bahasa tubuh yang ramah</span></label>
+              <label class="option-card"><input type="radio" name="q7" value="A" required /> <span>Ada tamu yang merasa diabaikan atau menunggu terlalu lama</span></label>
+              <label class="option-card"><input type="radio" name="q7" value="B" /> <span>Bahan baku menipis atau alur memasak tersendat</span></label>
+              <label class="option-card"><input type="radio" name="q7" value="C" /> <span>Rekap pesanan, pembayaran, atau stok tidak sinkron</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q8. Ketika menghadapi kritik dari atasan atau tamu:</label>
+            <label>8. Saat menerima teguran keras di depan orang lain, Anda cenderung:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q8" value="Service" required /> <span>Mendengarkan dengan tenang dan tetap menjaga sikap ramah</span></label>
-              <label class="option-card"><input type="radio" name="q8" value="Admin" /> <span>Mencatat poin kritik agar tidak terulang di SOP berikutnya</span></label>
-              <label class="option-card"><input type="radio" name="q8" value="Kitchen" /> <span>Langsung memperbaiki kualitas hasil kerja di lapangan</span></label>
+              <label class="option-card"><input type="radio" name="q8" value="A" required /> <span>Mencatat poin koreksinya lalu mengevaluasi prosedur setelahnya</span></label>
+              <label class="option-card"><input type="radio" name="q8" value="B" /> <span>Segera memperbaiki kualitas kerja di lapangan tanpa berdebat</span></label>
+              <label class="option-card"><input type="radio" name="q8" value="C" /> <span>Menjaga ekspresi tetap sopan agar suasana tidak memanas</span></label>
             </div>
           </div>
 
           <div class="quiz-block">
-            <label>Q9. Di waktu senggang, Anda lebih suka melakukan aktivitas:</label>
+            <label>9. Di luar jam kerja, kegiatan yang paling sering Anda lakukan:</label>
             <div class="option-group">
-              <label class="option-card"><input type="radio" name="q9" value="Admin" required /> <span>Mengatur jadwal, mencatat anggaran, atau merapikan file</span></label>
-              <label class="option-card"><input type="radio" name="q9" value="Service" /> <span>Berkumpul dan mengobrol santai dengan teman/keluarga</span></label>
-              <label class="option-card"><input type="radio" name="q9" value="Kitchen" /> <span>Memasak, merakit sesuatu, atau aktivitas fisik/praktis</span></label>
+              <label class="option-card"><input type="radio" name="q9" value="A" required /> <span>Mengobrol, berkumpul, atau membantu urusan keluarga/teman</span></label>
+              <label class="option-card"><input type="radio" name="q9" value="B" /> <span>Mengatur jadwal, anggaran, atau merapikan barang/catatan</span></label>
+              <label class="option-card"><input type="radio" name="q9" value="C" /> <span>Memasak, memperbaiki sesuatu, atau olahraga fisik</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>10. Jika stok bahan segar datang tidak sesuai daftar, langkah awal Anda:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q10" value="A" required /> <span>Memilah kualitas fisik &amp; suhu penyimpanan sebelum dipakai</span></label>
+              <label class="option-card"><input type="radio" name="q10" value="B" /> <span>Mendokumentasikan selisih jumlah &amp; melaporkannya ke pencatat stok</span></label>
+              <label class="option-card"><input type="radio" name="q10" value="C" /> <span>Menyesuaikan informasi menu yang ditawarkan ke tamu bila perlu</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>11. Dalam kerja tim, peran yang paling sering Anda ambil tanpa diminta:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q11" value="A" required /> <span>Penghubung antarbagian agar informasi tidak terputus</span></label>
+              <label class="option-card"><input type="radio" name="q11" value="B" /> <span>Penjaga kelengkapan checklist, form, dan ketepatan waktu</span></label>
+              <label class="option-card"><input type="radio" name="q11" value="C" /> <span>Eksekutor tugas berat, bersih-bersih, dan persiapan awal</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>12. Saat melihat meja/area kerja mulai kotor di tengah kesibukan:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q12" value="A" required /> <span>Langsung menyapu/mengelap di sela gerak agar tetap higienis</span></label>
+              <label class="option-card"><input type="radio" name="q12" value="B" /> <span>Memastikan struk/barang penting tidak ikut tersapu atau hilang</span></label>
+              <label class="option-card"><input type="radio" name="q12" value="C" /> <span>Meminta maaf ke tamu sekitar dan memindahkannya bila mengganggu</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>13. Jika harus menjelaskan aturan baru ke rekan kerja:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q13" value="A" required /> <span>Menyampaikan poin singkat dengan contoh yang mudah dipahami</span></label>
+              <label class="option-card"><input type="radio" name="q13" value="B" /> <span>Menunjukkan langkah praktiknya langsung di tempat kerja</span></label>
+              <label class="option-card"><input type="radio" name="q13" value="C" /> <span>Membagikan ringkasan tertulis/angka agar tidak salah tafsir</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>14. Mana yang paling menggambarkan cara Anda mengecek pekerjaan sendiri?</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q14" value="A" required /> <span>Memeriksa total, tanggal, dan kesesuaian lampiran</span></label>
+              <label class="option-card"><input type="radio" name="q14" value="B" /> <span>Melihat tampilan akhir dan kesiapan saat diterima orang lain</span></label>
+              <label class="option-card"><input type="radio" name="q14" value="C" /> <span>Mengecek kematangan, kebersihan alat, dan sisa bahan</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>15. Saat jadwal kerja berubah mendadak sehari sebelumnya:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q15" value="A" required /> <span>Menyesuaikan rencana pribadi dan mengonfirmasi ulang jam masuk</span></label>
+              <label class="option-card"><input type="radio" name="q15" value="B" /> <span>Memperbarui catatan shift/absensi agar tidak bentrok</span></label>
+              <label class="option-card"><input type="radio" name="q15" value="C" /> <span>Menyiapkan perlengkapan kerja lebih awal agar tidak terlambat</span></label>
             </div>
           </div>
         </div>
@@ -484,48 +524,19 @@
       </div>
     </form>
 
-    <!-- HASIL OTOMATIS UNTUK HRD -->
+    <!-- KONFIRMASI BERSIH UNTUK PELAMAR (TANPA SKOR/FLAG HRD) -->
     <div id="resultPanel" style="display:none;">
       <div class="card">
-        <div id="saveStatus" class="status-banner status-ok">Menyimpan data...</div>
-        <h2>Ringkasan Lamaran &amp; Skor Otomatis</h2>
-        <p class="subtitle">Data ini disiapkan untuk dipadukan dengan Psikotes &amp; Fit &amp; Proper Test.</p>
+        <div id="saveStatus" class="status-banner status-ok">Mengirim lamaran...</div>
+        <h2>Lamaran Telah Diterima</h2>
+        <p class="subtitle">Terima kasih telah melamar di Gubug Makan Mang Engking. Data Anda akan ditinjau oleh tim HRD.</p>
 
-        <div class="hr-box" style="background:#faf9f6;">
-          <div id="hrIdentity" style="font-size:0.9rem;"></div>
-          <img id="hrPreviewFoto" alt="Foto full badan pelamar" style="display:none;" />
-        </div>
-
-        <div class="hr-box" style="background:#f9f7f1;">
-          <strong>Skor Minat &amp; Komitmen:</strong> <span id="minatBadge" class="badge"></span>
-          <div id="minatDetail" class="hint" style="margin-top:6px;"></div>
-        </div>
-
-        <div class="hr-box">
-          <strong>Peta Kecocokan Posisi (dari 9 Soal Gaya Kerja):</strong>
-          <div class="score-grid">
-            <div class="score-pill service">Service<strong id="scoreService">0</strong></div>
-            <div class="score-pill kitchen">Kitchen<strong id="scoreKitchen">0</strong></div>
-            <div class="score-pill admin">Admin<strong id="scoreAdmin">0</strong></div>
-          </div>
-          <div id="posisiRekom" style="font-size:0.9rem; margin-top:6px;"></div>
-        </div>
-
-        <div class="hr-box" style="background:#faf9f6;">
-          <strong>Status Kesiapan &amp; Cek Konsistensi:</strong> <span id="flagBadge" class="badge"></span>
-          <div id="flagDetail" class="hint" style="margin-top:6px;"></div>
-        </div>
-
-        <div class="field">
-          <label>Format Ringkasan (Cadangan untuk WhatsApp / Catatan HRD):</label>
-          <pre class="wa-preview" id="waText"></pre>
-        </div>
+        <div class="summary-box" id="applicantReceipt"></div>
 
         <div class="nav-btns">
-          <button type="button" class="btn-primary" id="copyBtn">Salin Ringkasan</button>
-          <button type="button" class="btn-secondary" id="printBtn">Cetak / Simpan PDF</button>
+          <button type="button" class="btn-secondary" id="printBtn">Cetak / Simpan Bukti</button>
+          <button type="button" class="btn-primary" onclick="location.reload()">Isi Form Baru</button>
         </div>
-        <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="location.reload()">Isi Form Baru</button>
       </div>
     </div>
   </div>
@@ -533,18 +544,36 @@
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwABzUcZdBS5wXZgcTOsTLztJHblqczzMkuwM-q4QgDqud3glTIne_yIxDXflBPCBu_1g/exec";
 
+    // Kunci pemetaan tersamar (diacak per nomor soal)
+    const QUIZ_KEY = {
+      q1:  { A: "Admin",   B: "Service", C: "Kitchen" },
+      q2:  { A: "Kitchen", B: "Admin",   C: "Service" },
+      q3:  { A: "Service", B: "Admin",   C: "Kitchen" },
+      q4:  { A: "Admin",   B: "Kitchen", C: "Service" },
+      q5:  { A: "Kitchen", B: "Service", C: "Admin" },
+      q6:  { A: "Admin",   B: "Kitchen", C: "Service" },
+      q7:  { A: "Service", B: "Kitchen", C: "Admin" },
+      q8:  { A: "Admin",   B: "Kitchen", C: "Service" },
+      q9:  { A: "Service", B: "Admin",   C: "Kitchen" },
+      q10: { A: "Kitchen", B: "Admin",   C: "Service" },
+      q11: { A: "Service", B: "Admin",   C: "Kitchen" },
+      q12: { A: "Kitchen", B: "Admin",   C: "Service" },
+      q13: { A: "Service", B: "Kitchen", C: "Admin" },
+      q14: { A: "Admin",   B: "Service", C: "Kitchen" },
+      q15: { A: "Service", B: "Admin",   C: "Kitchen" }
+    };
+
     const totalSteps = 5;
     let currentStep = 1;
     let fotoBase64 = "";
     let fotoMime = "image/jpeg";
     let fotoNama = "";
-    let fotoDataUrl = "";
 
     const stepNames = [
-      "Identitas & Fisik",
+      "Biodata & Fisik",
       "Pengalaman & Skill",
       "Minat & Motivasi",
-      "Tes Gaya Kerja (9 Soal)",
+      "Kuesioner Kebiasaan",
       "Kesiapan & Kesehatan"
     ];
 
@@ -585,7 +614,7 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          fotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          const fotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
           fotoBase64 = fotoDataUrl.split(",")[1];
           fotoMime = "image/jpeg";
 
@@ -641,7 +670,7 @@
 
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
-      submitBtn.textContent = "Menyimpan...";
+      submitBtn.textContent = "Mengirim...";
 
       const nama = document.getElementById("nama").value.trim();
       const wa = document.getElementById("wa").value.trim();
@@ -676,19 +705,26 @@
       const minatStatus = totalMinat >= 12 ? "TINGGI" : (totalMinat >= 8 ? "MENENGAH" : "RENDAH");
 
       const scores = { Service: 0, Kitchen: 0, Admin: 0 };
-      for (let i = 1; i <= 9; i++) {
-        const val = document.querySelector(`input[name="q${i}"]:checked`).value;
-        scores[val]++;
+      const rawAnswers = {};
+      for (let i = 1; i <= 15; i++) {
+        const key = "q" + i;
+        const code = document.querySelector(`input[name="${key}"]:checked`).value;
+        rawAnswers[key] = code;
+        const mappedPos = QUIZ_KEY[key][code];
+        scores[mappedPos]++;
       }
+
       const checkedSkills = Array.from(document.querySelectorAll('input[name="skill"]:checked'));
       const skillText = checkedSkills.map(s => s.value).join(", ") || "-";
 
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
       const topPos = sorted[0][0];
-      const topScore = sorted[0][1];
-      const matchNote = topPos === pos1
-        ? `SELARAS dengan pilihan 1 (${pos1})`
-        : `BERBEDA dengan pilihan 1 (${pos1}) — pertimbangkan ${topPos}`;
+      const gap = sorted[0][1] - sorted[1][1];
+      const matchNote = gap <= 1
+        ? `IMBANG (${sorted[0][0]} ${sorted[0][1]} vs ${sorted[1][0]} ${sorted[1][1]}) — perlu uji praktik 2 posisi`
+        : (topPos === pos1
+            ? `SELARAS dengan pilihan 1 (${pos1})`
+            : `BERBEDA dengan pilihan 1 (${pos1}) — pertimbangkan ${topPos}`);
 
       const flags = [];
       if (shift === "Tidak") flags.push("Tidak siap longshift");
@@ -698,13 +734,15 @@
       const flagStatus = flags.length === 0 ? "LOLOS CEK AWAL" : "PERLU KLARIFIKASI";
       const flagText = flags.length ? flags.join(" | ") : "Siap longshift, weekend, probation & outlet manapun, konsisten";
 
+      const timestamp = new Date().toLocaleString("id-ID");
       const payload = {
-        timestamp: new Date().toLocaleString("id-ID"),
+        timestamp,
         nama, wa, email, usia, gender, tinggi, berat,
         fotoBase64, fotoMime, fotoNama,
         alamat, pendidikan, lulusan, tahunLulus, medsos,
         pos1, pos2, expLast, expReason, gaji, skillText, sumber, tahuGmme,
         m1, m2, m3, totalMinat, minatStatus,
+        rawAnswers,
         scoreService: scores.Service,
         scoreKitchen: scores.Kitchen,
         scoreAdmin: scores.Admin,
@@ -724,74 +762,28 @@
             body: JSON.stringify(payload)
           });
           saveStatusEl.className = "status-banner status-ok";
-          saveStatusEl.textContent = "✅ Data lamaran, skor, & foto full badan berhasil dikirim ke Google Sheets/Drive HRD.";
+          saveStatusEl.textContent = "Data lamaran Anda telah berhasil terkirim.";
         } catch (err) {
           saveStatusEl.className = "status-banner status-err";
-          saveStatusEl.textContent = "⚠️ Gagal menyimpan otomatis. Silakan salin ringkasan di bawah dan kirim ke WhatsApp HRD.";
+          saveStatusEl.textContent = "Pengiriman mengalami kendala jaringan. Silakan coba lagi atau hubungi tim HRD.";
         }
       } else {
         saveStatusEl.className = "status-banner status-warn";
-        saveStatusEl.textContent = "ℹ️ Mode pratinjau: URL Google Sheets belum dipasang. Hubungkan Google Apps Script agar data & foto tersimpan otomatis.";
+        saveStatusEl.textContent = "Mode pratinjau: URL Google Sheets belum dipasang.";
       }
 
-      document.getElementById("hrIdentity").innerHTML =
-        `<strong>${nama}</strong> (${usia} th) • ${gender} • TB/BB: <b>${tinggi} cm / ${berat} kg</b><br/>WA: ${wa}<br/>Pendidikan: ${pendidikan} • Lulusan: ${lulusan} (${tahunLulus})<br/>Pilihan 1: <b>${pos1}</b> | Pilihan 2: ${pos2}<br/>Skill dicentang: ${skillText}`;
+      document.getElementById("applicantReceipt").innerHTML =
+        `<strong>Nama:</strong> ${nama}<br/>` +
+        `<strong>No. WA:</strong> ${wa}<br/>` +
+        `<strong>Pendidikan:</strong> ${pendidikan} • ${lulusan} (${tahunLulus})<br/>` +
+        `<strong>Posisi Pilihan:</strong> ${pos1} (Alternatif: ${pos2})<br/>` +
+        `<strong>Waktu Kirim:</strong> ${timestamp}`;
 
-      if (fotoDataUrl) {
-        const hrImg = document.getElementById("hrPreviewFoto");
-        hrImg.src = fotoDataUrl;
-        hrImg.style.display = "block";
-      }
-
-      const minatBadge = document.getElementById("minatBadge");
-      minatBadge.textContent = `${totalMinat}/15 — ${minatStatus}`;
-      minatBadge.className = "badge" + (minatStatus === "RENDAH" ? " danger" : (minatStatus === "MENENGAH" ? " warn" : ""));
-      document.getElementById("minatDetail").textContent = `Riset tentang GMME: "${tahuGmme}"`;
-
-      document.getElementById("scoreService").textContent = `${scores.Service}/9`;
-      document.getElementById("scoreKitchen").textContent = `${scores.Kitchen}/9`;
-      document.getElementById("scoreAdmin").textContent = `${scores.Admin}/9`;
-      document.getElementById("posisiRekom").innerHTML = `Rekomendasi Sistem: <strong>${topPos} (${topScore}/9)</strong>. ${matchNote}.`;
-
-      const flagBadge = document.getElementById("flagBadge");
-      flagBadge.textContent = flagStatus;
-      flagBadge.className = "badge" + (flags.length ? " warn" : "");
-      document.getElementById("flagDetail").textContent = flagText;
-
-      const waSummary =
-`[RINGKASAN PELAMAR - GMME]
-Nama: ${nama} (${usia} th, ${gender})
-TB / BB: ${tinggi} cm / ${berat} kg
-WA: ${wa}
-Pendidikan: ${pendidikan} | Lulusan: ${lulusan} (${tahunLulus})
-Pilihan Posisi: ${pos1} (Alt: ${pos2})
-
-SKOR MINAT & KOMITMEN: ${totalMinat}/15 (${minatStatus})
-- Skala minat: ${m1}/5 | Komitmen: ${m2}/5 | Sikap SOP: ${m3}/5
-
-SKOR KECOCOKAN POSISI (9 Soal):
-- Service: ${scores.Service}/9
-- Kitchen: ${scores.Kitchen}/9
-- Admin: ${scores.Admin}/9
-Rekomendasi: ${topPos} (${matchNote})
-
-CEK KESIAPAN: ${flagStatus}
-Catatan: ${flagText}
-Skill: ${skillText}`;
-
-      document.getElementById("waText").textContent = waSummary;
       document.getElementById("applicantForm").style.display = "none";
       document.querySelector(".progress-wrap").style.display = "none";
       document.querySelector(".step-label").style.display = "none";
       document.getElementById("resultPanel").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      const txt = document.getElementById("waText").textContent;
-      navigator.clipboard.writeText(txt).then(() => {
-        alert("Ringkasan berhasil disalin!");
-      });
     });
 
     document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
