@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Lamaran Calon Karyawan - Gubug Makan Mang Engking</title>
+  <style>
+    :root {
+      --primary: #2d5016;
+      --primary-light: #4a7c2c;
+      --accent: #b8860b;
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #5a5a5a;
+      --border: #dcd7cc;
+      --danger: #a93226;
+      --service-bg: #eef6ff;
+      --kitchen-bg: #fff4e6;
+      --admin-bg: #f0f9f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.3px; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; opacity: 0.92; }
+    .container { max-width: 680px; margin: 16px auto; padding: 0 12px; }
+    .progress-wrap { background: #e5e1d8; border-radius: 999px; height: 8px; margin: 12px 0 6px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 20%; background: var(--accent); transition: width 0.25s ease; }
+    .step-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary); }
+    .card .subtitle { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="date"], input[type="file"], select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+    .option-group { display: flex; flex-direction: column; gap: 8px; }
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #faf9f6;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 0.88rem;
+    }
+    .option-card input { margin-top: 3px; transform: scale(1.15); }
+    .scale-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .scale-btn input { display: none; }
+    .scale-btn span {
+      display: block;
+      text-align: center;
+      padding: 10px 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: #faf9f6;
+      cursor: pointer;
+    }
+    .scale-btn input:checked + span { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .quiz-block { border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 14px; }
+    .quiz-block:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .nav-btns { display: flex; gap: 10px; margin-top: 12px; }
+    button { flex: 1; padding: 13px 16px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e7e3da; color: var(--text); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .hr-box { border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .score-pill { padding: 10px 8px; border-radius: 10px; text-align: center; font-size: 0.82rem; }
+    .score-pill strong { display: block; font-size: 1.25rem; margin-top: 2px; }
+    .service { background: var(--service-bg); border: 1px solid #b6d4fe; }
+    .kitchen { background: var(--kitchen-bg); border: 1px solid #ffd8a8; }
+    .admin { background: var(--admin-bg); border: 1px solid #b7e4c7; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--primary); color: #fff; }
+    .badge.warn { background: #b45309; }
+    .badge.danger { background: var(--danger); }
+    .status-banner {
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .status-ok { background: #eafaf1; color: #1e8449; border: 1px solid #abebc6; }
+    .status-warn { background: #fef9e7; color: #9a7d0a; border: 1px solid #f9e79f; }
+    .status-err { background: #fdedec; color: #a93226; border: 1px solid #f5b7b1; }
+    pre.wa-preview {
+      white-space: pre-wrap;
+      background: #f3f2ee;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+    #previewFoto, #hrPreviewFoto {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #faf9f6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gubug Makan Mang Engking</h1>
+    <p>Formulir Lamaran Digital • Mobile Friendly</p>
+  </header>
+
+  <div class="container">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="step-label">
+      <span id="stepText">Langkah 1 dari 5: Identitas</span>
+      <span id="stepPercent">20%</span>
+    </div>
+
+    <form id="applicantForm">
+      <!-- LANGKAH 1 -->
+      <section class="step-section active" data-step="1">
+        <div class="card">
+          <h2>1. Identitas, Fisik &amp; Posisi Lamaran</h2>
+          <p class="subtitle">Isi dengan data KTP yang benar, nomor WhatsApp aktif, serta foto full badan.</p>
+          <div class="field">
+            <label>Nama Lengkap (sesuai KTP) *</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>No. HP / WhatsApp Aktif *</label>
+              <input type="tel" id="wa" required placeholder="08xxxxxxxxxx" />
+            </div>
+            <div class="field">
+              <label>Email Aktif</label>
+              <input type="email" id="email" placeholder="nama@email.com" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Usia (tahun) *</label>
+              <input type="number" id="usia" min="17" max="60" required placeholder="Contoh: 24" />
+            </div>
+            <div class="field">
+              <label>Jenis Kelamin *</label>
+              <select id="gender" required>
+                <option value="">Pilih...</option>
+                <option>Pria</option>
+                <option>Wanita</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Tinggi Badan (cm) *</label>
+              <input type="number" id="tinggi" min="130" max="220" required placeholder="Contoh: 165" />
+            </div>
+            <div class="field">
+              <label>Berat Badan (kg) *</label>
+              <input type="number" id="berat" min="35" max="160" required placeholder="Contoh: 58" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Foto Full Badan (dari kepala s.d. kaki) *</label>
+            <input type="file" id="fotoFullBody" accept="image/*" capture="environment" required />
+            <div class="hint">Berdiri tegak dengan pencahayaan jelas. Maks. 5 MB (otomatis dikompres agar cepat terkirim).</div>
+            <img id="previewFoto" alt="Pratinjau foto full badan" style="display:none;" />
+          </div>
+          <div class="field">
+            <label>Alamat Domisili Saat Ini *</label>
+            <input type="text" id="alamat" required placeholder="Kecamatan / Kota" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Pendidikan Terakhir *</label>
+              <select id="pendidikan" required>
+                <option value="">Pilih...</option>
+                <option>SMP / Sederajat</option>
+                <option>SMA / SMK / Sederajat</option>
+                <option>D3 / Diploma</option>
+                <option>S1 / Sarjana</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Akun Instagram / TikTok</label>
+              <input type="text" id="medsos" placeholder="@username" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Posisi Pilihan 1 *</label>
+              <select id="pos1" required>
+                <option value="">Pilih...</option>
+                <option value="Service">Service (Waiter/Host/Kasir)</option>
+                <option value="Kitchen">Kitchen (Cook/Helper/Steward)</option>
+                <option value="Admin">Admin / Back Office</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Posisi Pilihan 2</label>
+              <select id="pos2">
+                <option value="Tidak ada">Tidak ada</option>
+                <option value="Service">Service (Waiter/Host/Kasir)</option>
+                <option value="Kitchen">Kitchen (Cook/Helper/Steward)</option>
+                <option value="Admin">Admin / Back Office</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 2 -->
+      <section class="step-section" data-step="2">
+        <div class="card">
+          <h2>2. Pengalaman &amp; Keterampilan Praktis</h2>
+          <p class="subtitle">Centang hanya yang benar-benar pernah Anda lakukan sendiri.</p>
+          <div class="field">
+            <label>Pengalaman Kerja Terakhir (Nama Tempat &amp; Posisi)</label>
+            <input type="text" id="exp_last" placeholder="Contoh: RM Sederhana - Waiter (1 tahun)" />
+          </div>
+          <div class="field">
+            <label>Alasan Berhenti dari Pekerjaan Terakhir</label>
+            <input type="text" id="exp_reason" placeholder="Contoh: Kontrak selesai / ingin berkembang" />
+          </div>
+          <div class="field">
+            <label>Gaji yang Diharapkan (per bulan)</label>
+            <input type="number" id="gaji" placeholder="Contoh: 2500000" />
+          </div>
+          <div class="field">
+            <label>Keterampilan yang Dikuasai (Boleh pilih lebih dari satu)</label>
+            <div class="option-group">
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="Hospitality / Melayani tamu"> <span>Melayani tamu / <em>hospitality</em> &amp; komunikasi sopan</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="POS / Kasir"> <span>Mengoperasikan mesin kasir / aplikasi POS</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Olah makanan / Knife skill"> <span>Memasak / memotong &amp; menyiapkan bahan (<em>food prep</em>)</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Hygiene & Sanitasi"> <span>Standar kebersihan dapur &amp; sanitasi peralatan</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Excel / Laporan"> <span>Microsoft Excel (rumus dasar / rekap laporan)</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Pembukuan / Stok"> <span>Pembukuan / pengarsipan / pencatatan stok</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 3 -->
+      <section class="step-section" data-step="3">
+        <div class="card">
+          <h2>3. Minat &amp; Motivasi di Mang Engking</h2>
+          <p class="subtitle">Digunakan HRD untuk mengukur kesungguhan dan kesesuaian visi kerja.</p>
+          <div class="field">
+            <label>1. Dari mana Anda tahu lowongan ini?</label>
+            <select id="sumber">
+              <option>Instagram / TikTok</option>
+              <option>Portal Lowongan Kerja</option>
+              <option>Rekomendasi Karyawan</option>
+              <option>Spanduk / Datang Langsung</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>2. Apa yang Anda ketahui tentang konsep, suasana, atau menu unggulan Gubug Makan Mang Engking? *</label>
+            <textarea id="tahu_gmme" required placeholder="Tuliskan dengan kata-kata sendiri..."></textarea>
+          </div>
+          <div class="field">
+            <label>3. Seberapa besar keinginan Anda bergabung di Mang Engking dibanding tempat lain? (1–5) *</label>
+            <div class="scale-group">
+              <label class="scale-btn"><input type="radio" name="minat1" value="1" required /><span>1</span></label>
+              <label class="scale-btn"><input type="radio" name="minat1" value="2" /><span>2</span></label>
+              <label class="scale-btn"><input type="radio" name="minat1" value="3" /><span>3</span></label>
+              <label class="scale-btn"><input type="radio" name="minat1" value="4" /><span>4</span></label>
+              <label class="scale-btn"><input type="radio" name="minat1" value="5" /><span>5</span></label>
+            </div>
+            <div class="hint">1 = Sekadar coba-coba &nbsp;|&nbsp; 5 = Pilihan utama &amp; sangat ingin bergabung</div>
+          </div>
+          <div class="field">
+            <label>4. Jika besok Anda diterima, berapa lama rencana Anda bertahan &amp; belajar di restoran ini?</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="komitmen" value="1" required /> <span>Hanya sementara sambil menunggu pekerjaan lain</span></label>
+              <label class="option-card"><input type="radio" name="komitmen" value="3" /> <span>Sekitar 6–12 bulan untuk cari pengalaman</span></label>
+              <label class="option-card"><input type="radio" name="komitmen" value="5" /> <span>Lebih dari 1 tahun dan ingin naik jenjang karier</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>5. Jika dalam 1 bulan pertama Anda harus menghafal banyak SOP &amp; menu khas, sikap Anda adalah:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="sop_sikap" value="1" required /> <span>Merasa berat jika harus menghafal cepat</span></label>
+              <label class="option-card"><input type="radio" name="sop_sikap" value="3" /> <span>Belajar seperlunya saat jam kerja saja</span></label>
+              <label class="option-card"><input type="radio" name="sop_sikap" value="5" /> <span>Mencatat &amp; aktif bertanya agar cepat menguasai</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 4 -->
+      <section class="step-section" data-step="4">
+        <div class="card">
+          <h2>4. Tes Gaya Kerja &amp; Kecocokan Posisi (9 Soal)</h2>
+          <p class="subtitle">Tidak ada jawaban benar/salah. Pilih 1 yang paling menggambarkan diri Anda.</p>
+
+          <div class="quiz-block">
+            <label>Q1. Saat restoran sangat ramai di akhir pekan, Anda otomatis fokus pada:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q1" value="Kitchen" required /> <span>Kecepatan &amp; kerapian pengerjaan pesanan di balik layar</span></label>
+              <label class="option-card"><input type="radio" name="q1" value="Admin" /> <span>Ketepatan catatan pesanan, nota, dan tidak ada selisih</span></label>
+              <label class="option-card"><input type="radio" name="q1" value="Service" /> <span>Menyapa tamu ramah &amp; menenangkan tamu yang menunggu</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q2. Aktivitas kerja yang paling membuat Anda berenergi adalah:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q2" value="Service" required /> <span>Bertemu banyak orang, mengobrol, dan melayani langsung</span></label>
+              <label class="option-card"><input type="radio" name="q2" value="Kitchen" /> <span>Bekerja dengan tangan/fisik dan melihat hasil olahan nyata</span></label>
+              <label class="option-card"><input type="radio" name="q2" value="Admin" /> <span>Menghitung, memeriksa data, dan merapikan laporan</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q3. Jika ada kesalahan dalam pekerjaan, reaksi pertama Anda:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q3" value="Admin" required /> <span>Cek ulang data/SOP untuk mencari sumber selisih</span></label>
+              <label class="option-card"><input type="radio" name="q3" value="Service" /> <span>Meminta maaf langsung &amp; menawarkan solusi yang menenangkan</span></label>
+              <label class="option-card"><input type="radio" name="q3" value="Kitchen" /> <span>Langsung memperbaiki produk/proses agar alur tidak macet</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q4. Saat rekan kerja kewalahan, Anda paling nyaman membantu dengan:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q4" value="Kitchen" required /> <span>Ikut turun tangan membantu pekerjaan fisik/persiapan</span></label>
+              <label class="option-card"><input type="radio" name="q4" value="Service" /> <span>Mengambil alih komunikasi dengan tamu agar tidak komplain</span></label>
+              <label class="option-card"><input type="radio" name="q4" value="Admin" /> <span>Merapikan antrean data/catatan agar urutan lebih jelas</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q5. Pujian yang paling membuat Anda bangga di tempat kerja:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q5" value="Admin" required /> <span>"Laporan kamu rapi sekali dan nol kesalahan hitung"</span></label>
+              <label class="option-card"><input type="radio" name="q5" value="Kitchen" /> <span>"Kerjamu cepat, bersih, dan hasil masakanmu konsisten"</span></label>
+              <label class="option-card"><input type="radio" name="q5" value="Service" /> <span>"Tamu tadi senang sekali dilayani oleh kamu"</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q6. Lingkungan kerja yang paling cocok untuk Anda:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q6" value="Service" required /> <span>Area depan yang dinamis &amp; sering berinteraksi</span></label>
+              <label class="option-card"><input type="radio" name="q6" value="Admin" /> <span>Area tenang/meja kerja dengan komputer &amp; dokumen</span></label>
+              <label class="option-card"><input type="radio" name="q6" value="Kitchen" /> <span>Area produksi yang sibuk, aktif bergerak, dan kompak</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q7. Menurut Anda, mana yang paling penting saat jam sibuk?</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q7" value="Kitchen" required /> <span>Stamina fisik, kecepatan tangan, dan kebersihan</span></label>
+              <label class="option-card"><input type="radio" name="q7" value="Admin" /> <span>Ketelitian angka dan pencatatan tanpa terlewat</span></label>
+              <label class="option-card"><input type="radio" name="q7" value="Service" /> <span>Senyum, kesabaran, dan bahasa tubuh yang ramah</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q8. Ketika menghadapi kritik dari atasan atau tamu:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q8" value="Service" required /> <span>Mendengarkan dengan tenang dan tetap menjaga sikap ramah</span></label>
+              <label class="option-card"><input type="radio" name="q8" value="Admin" /> <span>Mencatat poin kritik agar tidak terulang di SOP berikutnya</span></label>
+              <label class="option-card"><input type="radio" name="q8" value="Kitchen" /> <span>Langsung memperbaiki kualitas hasil kerja di lapangan</span></label>
+            </div>
+          </div>
+
+          <div class="quiz-block">
+            <label>Q9. Di waktu senggang, Anda lebih suka melakukan aktivitas:</label>
+            <div class="option-group">
+              <label class="option-card"><input type="radio" name="q9" value="Admin" required /> <span>Mengatur jadwal, mencatat anggaran, atau merapikan file</span></label>
+              <label class="option-card"><input type="radio" name="q9" value="Service" /> <span>Berkumpul dan mengobrol santai dengan teman/keluarga</span></label>
+              <label class="option-card"><input type="radio" name="q9" value="Kitchen" /> <span>Memasak, merakit sesuatu, atau aktivitas fisik/praktis</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 5 -->
+      <section class="step-section" data-step="5">
+        <div class="card">
+          <h2>5. Kesiapan Operasional &amp; Kesehatan Kerja</h2>
+          <p class="subtitle">Pertanyaan konsistensi untuk memastikan kesiapan kerja di restoran.</p>
+          <div class="field">
+            <label>Bersedia kerja sistem shift (Pagi/Siang/Sore/Malam)? *</label>
+            <select id="shift" required>
+              <option value="Ya">Ya, bersedia</option>
+              <option value="Tidak">Tidak bersedia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Bersedia masuk hari Sabtu, Minggu, dan Hari Libur Nasional? *</label>
+            <select id="weekend" required>
+              <option value="Ya">Ya, bersedia</option>
+              <option value="Tidak">Tidak bersedia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Uji Konsistensi: Jika suatu malam restoran masih ramai hingga 21.30, sikap Anda? *</label>
+            <select id="check_lembur" required>
+              <option value="Ya">Membantu hingga selesai sesuai arahan shift</option>
+              <option value="Tidak">Tetap ingin pulang tepat waktu karena urusan pribadi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Bersedia masa percobaan / training 3 bulan &amp; ditempatkan di posisi yang paling sesuai? *</label>
+            <select id="probation" required>
+              <option value="Ya">Ya, bersedia</option>
+              <option value="Tidak">Tidak bersedia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Riwayat penyakit kronis / cedera yang mengganggu berdiri lama atau angkat beban?</label>
+            <input type="text" id="kesehatan" placeholder="Tulis 'Tidak ada' atau jelaskan singkat" />
+          </div>
+          <div class="field">
+            <label>Kontak Darurat (Nama, Hubungan, No. HP) *</label>
+            <input type="text" id="darurat" required placeholder="Contoh: Siti (Ibu) - 0812xxxxxxxx" />
+          </div>
+          <label class="option-card" style="margin-top:10px;">
+            <input type="checkbox" id="setuju" required />
+            <span>Saya menyatakan seluruh data di atas benar &amp; jujur. Apabila ada pemalsuan data, saya bersedia menerima sanksi sesuai aturan perusahaan.</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="nav-btns" id="navBtns">
+        <button type="button" class="btn-secondary" id="prevBtn" style="display:none;">Kembali</button>
+        <button type="button" class="btn-primary" id="nextBtn">Lanjut</button>
+        <button type="submit" class="btn-accent" id="submitBtn" style="display:none;">Kirim Lamaran</button>
+      </div>
+    </form>
+
+    <!-- HASIL OTOMATIS UNTUK HRD -->
+    <div id="resultPanel" style="display:none;">
+      <div class="card">
+        <div id="saveStatus" class="status-banner status-ok">Menyimpan data...</div>
+        <h2>Ringkasan Lamaran &amp; Skor Otomatis</h2>
+        <p class="subtitle">Data ini disiapkan untuk dipadukan dengan Psikotes &amp; Fit &amp; Proper Test.</p>
+
+        <div class="hr-box" style="background:#faf9f6;">
+          <div id="hrIdentity" style="font-size:0.9rem;"></div>
+          <img id="hrPreviewFoto" alt="Foto full badan pelamar" style="display:none;" />
+        </div>
+
+        <div class="hr-box" style="background:#f9f7f1;">
+          <strong>Skor Minat &amp; Komitmen:</strong> <span id="minatBadge" class="badge"></span>
+          <div id="minatDetail" class="hint" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="hr-box">
+          <strong>Peta Kecocokan Posisi (dari 9 Soal Gaya Kerja):</strong>
+          <div class="score-grid">
+            <div class="score-pill service">Service<strong id="scoreService">0</strong></div>
+            <div class="score-pill kitchen">Kitchen<strong id="scoreKitchen">0</strong></div>
+            <div class="score-pill admin">Admin<strong id="scoreAdmin">0</strong></div>
+          </div>
+          <div id="posisiRekom" style="font-size:0.9rem; margin-top:6px;"></div>
+        </div>
+
+        <div class="hr-box" style="background:#faf9f6;">
+          <strong>Status Kesiapan &amp; Cek Konsistensi:</strong> <span id="flagBadge" class="badge"></span>
+          <div id="flagDetail" class="hint" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="field">
+          <label>Format Ringkasan (Cadangan untuk WhatsApp / Catatan HRD):</label>
+          <pre class="wa-preview" id="waText"></pre>
+        </div>
+
+        <div class="nav-btns">
+          <button type="button" class="btn-primary" id="copyBtn">Salin Ringkasan</button>
+          <button type="button" class="btn-secondary" id="printBtn">Cetak / Simpan PDF</button>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="location.reload()">Isi Form Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // PENTING: GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    // =====================================================================
+    const GOOGLE_SHEET_URL = https://script.google.com/macros/s/AKfycbwABzUcZdBS5wXZgcTOsTLztJHblqczzMkuwM-q4QgDqud3glTIne_yIxDXflBPCBu_1g/exec;
+
+    const totalSteps = 5;
+    let currentStep = 1;
+    let fotoBase64 = "";
+    let fotoMime = "image/jpeg";
+    let fotoNama = "";
+    let fotoDataUrl = "";
+
+    const stepNames = [
+      "Identitas & Fisik",
+      "Pengalaman & Skill",
+      "Minat & Motivasi",
+      "Tes Gaya Kerja (9 Soal)",
+      "Kesiapan & Kesehatan"
+    ];
+
+    function updateUI() {
+      document.querySelectorAll(".step-section").forEach(sec => {
+        sec.classList.toggle("active", Number(sec.dataset.step) === currentStep);
+      });
+      const pct = Math.round((currentStep / totalSteps) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("stepText").textContent = `Langkah ${currentStep} dari ${totalSteps}: ${stepNames[currentStep - 1]}`;
+      document.getElementById("stepPercent").textContent = pct + "%";
+      document.getElementById("prevBtn").style.display = currentStep === 1 ? "none" : "block";
+      document.getElementById("nextBtn").style.display = currentStep === totalSteps ? "none" : "block";
+      document.getElementById("submitBtn").style.display = currentStep === totalSteps ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("fotoFullBody").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Ukuran foto maksimal 5 MB. Silakan pilih foto lain.");
+        e.target.value = "";
+        return;
+      }
+
+      fotoNama = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1080;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          fotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          fotoBase64 = fotoDataUrl.split(",")[1];
+          fotoMime = "image/jpeg";
+
+          const prev = document.getElementById("previewFoto");
+          prev.src = fotoDataUrl;
+          prev.style.display = "block";
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function validateStep(step) {
+      const sec = document.querySelector(`.step-section[data-step="${step}"]`);
+      const requiredFields = sec.querySelectorAll("[required]");
+      for (const el of requiredFields) {
+        if (el.type === "radio") {
+          const checked = sec.querySelector(`input[name="${el.name}"]:checked`);
+          if (!checked) {
+            alert("Mohon lengkapi semua pilihan yang wajib diisi pada langkah ini.");
+            return false;
+          }
+        } else if (el.type === "checkbox") {
+          if (!el.checked) {
+            alert("Mohon centang pernyataan kejujuran sebelum melanjutkan.");
+            return false;
+          }
+        } else if (el.type === "file") {
+          if (!el.files || !el.files.length || !fotoBase64) {
+            alert("Mohon unggah foto full badan terlebih dahulu.");
+            return false;
+          }
+        } else if (!el.value.trim()) {
+          el.focus();
+          alert("Mohon lengkapi kolom yang wajib diisi.");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (validateStep(currentStep)) { currentStep++; updateUI(); }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentStep > 1) { currentStep--; updateUI(); }
+    });
+
+    document.getElementById("applicantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateStep(5)) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Menyimpan...";
+
+      const nama = document.getElementById("nama").value.trim();
+      const wa = document.getElementById("wa").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const usia = document.getElementById("usia").value;
+      const gender = document.getElementById("gender").value;
+      const tinggi = document.getElementById("tinggi").value;
+      const berat = document.getElementById("berat").value;
+      const alamat = document.getElementById("alamat").value.trim();
+      const pendidikan = document.getElementById("pendidikan").value;
+      const medsos = document.getElementById("medsos").value.trim();
+      const pos1 = document.getElementById("pos1").value;
+      const pos2 = document.getElementById("pos2").value;
+      const expLast = document.getElementById("exp_last").value.trim();
+      const expReason = document.getElementById("exp_reason").value.trim();
+      const gaji = document.getElementById("gaji").value;
+      const sumber = document.getElementById("sumber").value;
+      const tahuGmme = document.getElementById("tahu_gmme").value.trim();
+      const shift = document.getElementById("shift").value;
+      const weekend = document.getElementById("weekend").value;
+      const checkLembur = document.getElementById("check_lembur").value;
+      const probation = document.getElementById("probation").value;
+      const kesehatan = document.getElementById("kesehatan").value.trim() || "Tidak ada";
+      const darurat = document.getElementById("darurat").value.trim();
+
+      const m1 = Number(document.querySelector('input[name="minat1"]:checked').value);
+      const m2 = Number(document.querySelector('input[name="komitmen"]:checked').value);
+      const m3 = Number(document.querySelector('input[name="sop_sikap"]:checked').value);
+      const totalMinat = m1 + m2 + m3;
+      const minatStatus = totalMinat >= 12 ? "TINGGI" : (totalMinat >= 8 ? "MENENGAH" : "RENDAH");
+
+      const scores = { Service: 0, Kitchen: 0, Admin: 0 };
+      for (let i = 1; i <= 9; i++) {
+        const val = document.querySelector(`input[name="q${i}"]:checked`).value;
+        scores[val]++;
+      }
+      const checkedSkills = Array.from(document.querySelectorAll('input[name="skill"]:checked'));
+      const skillText = checkedSkills.map(s => s.value).join(", ") || "-";
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topPos = sorted[0][0];
+      const topScore = sorted[0][1];
+      const matchNote = topPos === pos1
+        ? `SELARAS dengan pilihan 1 (${pos1})`
+        : `BERBEDA dengan pilihan 1 (${pos1}) — pertimbangkan ${topPos}`;
+
+      const flags = [];
+      if (shift === "Tidak") flags.push("Tidak siap shift");
+      if (weekend === "Tidak") flags.push("Tidak siap masuk akhir pekan/libur");
+      if (probation === "Tidak") flags.push("Tidak siap probation 3 bulan");
+      if (shift === "Ya" && checkLembur === "Tidak") flags.push("Inkonsisten: siap shift tapi keberatan jam ramai");
+      const flagStatus = flags.length === 0 ? "LOLOS CEK AWAL" : "PERLU KLARIFIKASI";
+      const flagText = flags.length ? flags.join(" | ") : "Siap shift, weekend, probation & konsisten";
+
+      const payload = {
+        timestamp: new Date().toLocaleString("id-ID"),
+        nama, wa, email, usia, gender, tinggi, berat,
+        fotoBase64, fotoMime, fotoNama,
+        alamat, pendidikan, medsos,
+        pos1, pos2, expLast, expReason, gaji, skillText, sumber, tahuGmme,
+        m1, m2, m3, totalMinat, minatStatus,
+        scoreService: scores.Service,
+        scoreKitchen: scores.Kitchen,
+        scoreAdmin: scores.Admin,
+        rekomendasiPosisi: topPos,
+        kesesuaianPilihan: matchNote,
+        flagStatus, flagText,
+        shift, weekend, checkLembur, probation, kesehatan, darurat
+      };
+
+      const saveStatusEl = document.getElementById("saveStatus");
+      if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes("GANTI_DENGAN_URL")) {
+        try {
+          await fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          saveStatusEl.className = "status-banner status-ok";
+          saveStatusEl.textContent = "✅ Data lamaran, skor, & foto full badan berhasil dikirim ke Google Sheets/Drive HRD.";
+        } catch (err) {
+          saveStatusEl.className = "status-banner status-err";
+          saveStatusEl.textContent = "⚠️ Gagal menyimpan otomatis. Silakan salin ringkasan di bawah dan kirim ke WhatsApp HRD.";
+        }
+      } else {
+        saveStatusEl.className = "status-banner status-warn";
+        saveStatusEl.textContent = "ℹ️ Mode pratinjau: URL Google Sheets belum dipasang. Hubungkan Google Apps Script agar data & foto tersimpan otomatis.";
+      }
+
+      document.getElementById("hrIdentity").innerHTML =
+        `<strong>${nama}</strong> (${usia} th) • ${gender} • TB/BB: <b>${tinggi} cm / ${berat} kg</b><br/>WA: ${wa}<br/>Pilihan 1: <b>${pos1}</b> | Pilihan 2: ${pos2}<br/>Skill dicentang: ${skillText}`;
+
+      if (fotoDataUrl) {
+        const hrImg = document.getElementById("hrPreviewFoto");
+        hrImg.src = fotoDataUrl;
+        hrImg.style.display = "block";
+      }
+
+      const minatBadge = document.getElementById("minatBadge");
+      minatBadge.textContent = `${totalMinat}/15 — ${minatStatus}`;
+      minatBadge.className = "badge" + (minatStatus === "RENDAH" ? " danger" : (minatStatus === "MENENGAH" ? " warn" : ""));
+      document.getElementById("minatDetail").textContent = `Riset tentang GMME: "${tahuGmme}"`;
+
+      document.getElementById("scoreService").textContent = `${scores.Service}/9`;
+      document.getElementById("scoreKitchen").textContent = `${scores.Kitchen}/9`;
+      document.getElementById("scoreAdmin").textContent = `${scores.Admin}/9`;
+      document.getElementById("posisiRekom").innerHTML = `Rekomendasi Sistem: <strong>${topPos} (${topScore}/9)</strong>. ${matchNote}.`;
+
+      const flagBadge = document.getElementById("flagBadge");
+      flagBadge.textContent = flagStatus;
+      flagBadge.className = "badge" + (flags.length ? " warn" : "");
+      document.getElementById("flagDetail").textContent = flagText;
+
+      const waSummary =
+`[RINGKASAN PELAMAR - GMME]
+Nama: ${nama} (${usia} th, ${gender})
+TB / BB: ${tinggi} cm / ${berat} kg
+WA: ${wa}
+Pilihan Posisi: ${pos1} (Alt: ${pos2})
+
+SKOR MINAT & KOMITMEN: ${totalMinat}/15 (${minatStatus})
+- Skala minat: ${m1}/5 | Komitmen: ${m2}/5 | Sikap SOP: ${m3}/5
+
+SKOR KECOCOKAN POSISI (9 Soal):
+- Service: ${scores.Service}/9
+- Kitchen: ${scores.Kitchen}/9
+- Admin: ${scores.Admin}/9
+Rekomendasi: ${topPos} (${matchNote})
+
+CEK KESIAPAN: ${flagStatus}
+Catatan: ${flagText}
+Skill: ${skillText}`;
+
+      document.getElementById("waText").textContent = waSummary;
+      document.getElementById("applicantForm").style.display = "none";
+      document.querySelector(".progress-wrap").style.display = "none";
+      document.querySelector(".step-label").style.display = "none";
+      document.getElementById("resultPanel").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const txt = document.getElementById("waText").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        alert("Ringkasan berhasil disalin!");
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
+  </script>
+</body>
+</html>
