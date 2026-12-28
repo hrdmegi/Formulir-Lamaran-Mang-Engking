@@ -214,29 +214,37 @@
             <label>Alamat Domisili Saat Ini *</label>
             <input type="text" id="alamat" required placeholder="Kecamatan / Kota" />
           </div>
+          <div class="field">
+            <label>Pendidikan Terakhir *</label>
+            <select id="pendidikan" required>
+              <option value="">Pilih...</option>
+              <option>SMP / Sederajat</option>
+              <option>SMA / SMK / Sederajat</option>
+              <option>D3 / Diploma</option>
+              <option>S1 / Sarjana</option>
+            </select>
+          </div>
           <div class="row">
             <div class="field">
-              <label>Pendidikan Terakhir *</label>
-              <select id="pendidikan" required>
-                <option value="">Pilih...</option>
-                <option>SMP / Sederajat</option>
-                <option>SMA / SMK / Sederajat</option>
-                <option>D3 / Diploma</option>
-                <option>S1 / Sarjana</option>
-              </select>
+              <label>Lulusan (Jurusan / Program Studi)</label>
+              <input type="text" id="lulusan" placeholder="Contoh: Tata Boga / Perhotelan / Akuntansi" />
             </div>
             <div class="field">
-              <label>Akun Instagram / TikTok</label>
-              <input type="text" id="medsos" placeholder="@username" />
+              <label>Tahun Lulus</label>
+              <input type="number" id="tahunLulus" min="1980" max="2030" placeholder="Contoh: 2023" />
             </div>
+          </div>
+          <div class="field">
+            <label>Akun Instagram / TikTok</label>
+            <input type="text" id="medsos" placeholder="@username" />
           </div>
           <div class="row">
             <div class="field">
               <label>Posisi Pilihan 1 *</label>
               <select id="pos1" required>
                 <option value="">Pilih...</option>
-                <option value="Service">Service (Waiter/Host/Kasir)</option>
-                <option value="Kitchen">Kitchen (Cook/Helper/Steward)</option>
+                <option value="Service">Service (Waiter/Runner/Cleaning Service)</option>
+                <option value="Kitchen">Kitchen (Cook/Helper/Butcher)</option>
                 <option value="Admin">Admin / Back Office</option>
               </select>
             </div>
@@ -244,8 +252,8 @@
               <label>Posisi Pilihan 2</label>
               <select id="pos2">
                 <option value="Tidak ada">Tidak ada</option>
-                <option value="Service">Service (Waiter/Host/Kasir)</option>
-                <option value="Kitchen">Kitchen (Cook/Helper/Steward)</option>
+                <option value="Service">Service (Waiter/Runner/Cleaning Service)</option>
+                <option value="Kitchen">Kitchen (Cook/Helper/Butcher)</option>
                 <option value="Admin">Admin / Back Office</option>
               </select>
             </div>
@@ -274,9 +282,9 @@
             <label>Keterampilan yang Dikuasai (Boleh pilih lebih dari satu)</label>
             <div class="option-group">
               <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="Hospitality / Melayani tamu"> <span>Melayani tamu / <em>hospitality</em> &amp; komunikasi sopan</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="POS / Kasir"> <span>Mengoperasikan mesin kasir / aplikasi POS</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Service" value="Runner / Cleaning Service"> <span>Pengantaran pesanan (<em>runner</em>) &amp; kebersihan area (<em>cleaning service</em>)</span></label>
               <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Olah makanan / Knife skill"> <span>Memasak / memotong &amp; menyiapkan bahan (<em>food prep</em>)</span></label>
-              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Hygiene & Sanitasi"> <span>Standar kebersihan dapur &amp; sanitasi peralatan</span></label>
+              <label class="option-card"><input type="checkbox" name="skill" data-pos="Kitchen" value="Butcher / Hygiene & Sanitasi"> <span><em>Butcher</em> / kebersihan dapur &amp; sanitasi peralatan</span></label>
               <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Excel / Laporan"> <span>Microsoft Excel (rumus dasar / rekap laporan)</span></label>
               <label class="option-card"><input type="checkbox" name="skill" data-pos="Admin" value="Pembukuan / Stok"> <span>Pembukuan / pengarsipan / pencatatan stok</span></label>
             </div>
@@ -427,7 +435,7 @@
           <h2>5. Kesiapan Operasional &amp; Kesehatan Kerja</h2>
           <p class="subtitle">Pertanyaan konsistensi untuk memastikan kesiapan kerja di restoran.</p>
           <div class="field">
-            <label>Bersedia kerja sistem shift (Pagi/Siang/Sore/Malam)? *</label>
+            <label>Bersedia kerja sistem longshift? *</label>
             <select id="shift" required>
               <option value="Ya">Ya, bersedia</option>
               <option value="Tidak">Tidak bersedia</option>
@@ -441,14 +449,14 @@
             </select>
           </div>
           <div class="field">
-            <label>Uji Konsistensi: Jika suatu malam restoran masih ramai hingga 21.30, sikap Anda? *</label>
+            <label>Uji Konsistensi: Jika suatu malam restoran masih ramai hingga 23.00, sikap Anda? *</label>
             <select id="check_lembur" required>
               <option value="Ya">Membantu hingga selesai sesuai arahan shift</option>
               <option value="Tidak">Tetap ingin pulang tepat waktu karena urusan pribadi</option>
             </select>
           </div>
           <div class="field">
-            <label>Bersedia masa percobaan / training 3 bulan &amp; ditempatkan di posisi yang paling sesuai? *</label>
+            <label>Bersedia masa percobaan / training 3 bulan &amp; ditempatkan di posisi yang paling sesuai dan di outlet manapun? *</label>
             <select id="probation" required>
               <option value="Ya">Ya, bersedia</option>
               <option value="Tidak">Tidak bersedia</option>
@@ -644,6 +652,8 @@
       const berat = document.getElementById("berat").value;
       const alamat = document.getElementById("alamat").value.trim();
       const pendidikan = document.getElementById("pendidikan").value;
+      const lulusan = document.getElementById("lulusan").value.trim() || "-";
+      const tahunLulus = document.getElementById("tahunLulus").value.trim() || "-";
       const medsos = document.getElementById("medsos").value.trim();
       const pos1 = document.getElementById("pos1").value;
       const pos2 = document.getElementById("pos2").value;
@@ -681,18 +691,18 @@
         : `BERBEDA dengan pilihan 1 (${pos1}) — pertimbangkan ${topPos}`;
 
       const flags = [];
-      if (shift === "Tidak") flags.push("Tidak siap shift");
+      if (shift === "Tidak") flags.push("Tidak siap longshift");
       if (weekend === "Tidak") flags.push("Tidak siap masuk akhir pekan/libur");
-      if (probation === "Tidak") flags.push("Tidak siap probation 3 bulan");
-      if (shift === "Ya" && checkLembur === "Tidak") flags.push("Inkonsisten: siap shift tapi keberatan jam ramai");
+      if (probation === "Tidak") flags.push("Tidak siap probation 3 bulan & outlet manapun");
+      if (shift === "Ya" && checkLembur === "Tidak") flags.push("Inkonsisten: siap longshift tapi keberatan ramai s.d. 23.00");
       const flagStatus = flags.length === 0 ? "LOLOS CEK AWAL" : "PERLU KLARIFIKASI";
-      const flagText = flags.length ? flags.join(" | ") : "Siap shift, weekend, probation & konsisten";
+      const flagText = flags.length ? flags.join(" | ") : "Siap longshift, weekend, probation & outlet manapun, konsisten";
 
       const payload = {
         timestamp: new Date().toLocaleString("id-ID"),
         nama, wa, email, usia, gender, tinggi, berat,
         fotoBase64, fotoMime, fotoNama,
-        alamat, pendidikan, medsos,
+        alamat, pendidikan, lulusan, tahunLulus, medsos,
         pos1, pos2, expLast, expReason, gaji, skillText, sumber, tahuGmme,
         m1, m2, m3, totalMinat, minatStatus,
         scoreService: scores.Service,
@@ -725,7 +735,7 @@
       }
 
       document.getElementById("hrIdentity").innerHTML =
-        `<strong>${nama}</strong> (${usia} th) • ${gender} • TB/BB: <b>${tinggi} cm / ${berat} kg</b><br/>WA: ${wa}<br/>Pilihan 1: <b>${pos1}</b> | Pilihan 2: ${pos2}<br/>Skill dicentang: ${skillText}`;
+        `<strong>${nama}</strong> (${usia} th) • ${gender} • TB/BB: <b>${tinggi} cm / ${berat} kg</b><br/>WA: ${wa}<br/>Pendidikan: ${pendidikan} • Lulusan: ${lulusan} (${tahunLulus})<br/>Pilihan 1: <b>${pos1}</b> | Pilihan 2: ${pos2}<br/>Skill dicentang: ${skillText}`;
 
       if (fotoDataUrl) {
         const hrImg = document.getElementById("hrPreviewFoto");
@@ -753,6 +763,7 @@
 Nama: ${nama} (${usia} th, ${gender})
 TB / BB: ${tinggi} cm / ${berat} kg
 WA: ${wa}
+Pendidikan: ${pendidikan} | Lulusan: ${lulusan} (${tahunLulus})
 Pilihan Posisi: ${pos1} (Alt: ${pos2})
 
 SKOR MINAT & KOMITMEN: ${totalMinat}/15 (${minatStatus})
@@ -787,4 +798,3 @@ Skill: ${skillText}`;
   </script>
 </body>
 </html>
-```[cite: 1]
